@@ -8,6 +8,7 @@ Here is a quick sample to implement 'true' proactive messaging triggered outside
 4. Azure Function calls the API controller in the bot to deliver the message using the `ConversationReference` object
 5. Bot creates a new activity, new `BotFrameworkAdapter` and Bot to `CreateContext()`
 
+Follow this method to create [ConversationReference](https://github.com/Microsoft/botbuilder-dotnet/blob/c28ba8e26ad2b2a37a135693c919a0fec3b686eb/libraries/Microsoft.Bot.Builder.Core/TurnContext.cs#L283)
 
 # Code:
 
