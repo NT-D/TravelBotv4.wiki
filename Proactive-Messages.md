@@ -1,9 +1,7 @@
-#2
-
-#Proactive Messaging
+# Proactive Messaging
 Here is a quick sample to implement 'true' proactive messaging triggered outside from an external service.
 
-#Context:
+# Context:
 1. User 'subscribes' to a notification service (Real World: -> **User to Bot** ->"Tell me when my Pizza is ready")
 2. Bot drops that request with the `ConversationReference` to a Queue (Azure Storage Queue)
 3. Azure Functions gets triggered based on the new item added to the queue.
@@ -11,9 +9,9 @@ Here is a quick sample to implement 'true' proactive messaging triggered outside
 5. Bot creates a new activity, new `BotFrameworkAdapter` and Bot to `CreateContext()`
 
 
-#Code:
+# Code:
 
-####Here the bot takes a request from the User and adds it to a Azure Storage Queue: 
+#### Here the bot takes a request from the User and adds it to a Azure Storage Queue: 
 ```csharp
     public class ProactiveSubscribe : TopicBase
     {
@@ -40,7 +38,7 @@ Here is a quick sample to implement 'true' proactive messaging triggered outside
     }
 ```
 
-####Here I receive the message from an Azure Function:
+#### Here I receive the message from an Azure Function:
 
 ```csharp
    public class DeliveryController : Controller
@@ -84,7 +82,7 @@ Here is a quick sample to implement 'true' proactive messaging triggered outside
 ```
 
 
-###And lastly, for reference, here is the Azure Functions code that calls back to the bot:
+### And lastly, for reference, here is the Azure Functions code that calls back to the bot:
 
 ```csharp
 #r "Newtonsoft.Json"
